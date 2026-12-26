@@ -73,7 +73,7 @@ vim.pack.add({
 local aura_path = vim.fn.stdpath('data') .. '/site/pack/core/opt/aura-theme/packages/neovim'
 if vim.fn.isdirectory(aura_path) == 1 then
   vim.opt.rtp:append(aura_path)
-  vim.cmd('colorscheme rose-pine')
+  vim.cmd('colorscheme aura-dark')
 end
 
 -- Tree-sitter languages

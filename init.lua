@@ -406,7 +406,8 @@ vim.lsp.config["pyrefly"] = {
 vim.lsp.config["rust_analyzer"] = {
   settings = {
     ["rust-analyzer"] = {
-      checkOnSave = {
+      checkOnSave = true,
+      check = {
         command = "clippy",
       },
     },
@@ -435,8 +436,13 @@ vim.lsp.config('jsonls', {
 })
 
 vim.lsp.config("clangd", {
+  cmd = { "/opt/homebrew/opt/llvm/bin/clangd" },
   on_attach = function(client, bufnr)
     setup_lsp_folding(client, bufnr)
+
+    if vim.bo[bufnr].filetype == "c" and client:supports_method("textDocument/inlayHint", bufnr) then
+      vim.lsp.inlay_hint.enable(true, { bufnr = bufnr })
+    end
 
     if client.server_capabilities.documentFormattingProvider then
       local group = vim.api.nvim_create_augroup(
