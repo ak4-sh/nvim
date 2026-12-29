@@ -110,7 +110,7 @@ vim.keymap.set("n", "<leader>gg", "<cmd>LazyGit<cr>", { desc = "Open lazygit" })
 -- Highlight on yank
 vim.api.nvim_create_autocmd("TextYankPost", {
   callback = function()
-    vim.highlight.on_yank({ timeout = 150 })
+    vim.hl.hl_op({ timeout = 150 })
   end,
 })
 
