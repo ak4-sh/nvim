@@ -214,3 +214,9 @@ vim.fn.urlencode = function(str)
 		return string.format("%%%02X", string.byte(c))
 	end))
 end
+
+
+vim.api.nvim_create_user_command('PackUpdate', function()
+  vim.pack.update()
+end, {})
+
