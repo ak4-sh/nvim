@@ -27,6 +27,7 @@ vim.pack.add({
   'https://github.com/rafamadriz/friendly-snippets',
 
   -- Completion
+  'https://github.com/saghen/blink.lib',
   'https://github.com/saghen/blink.cmp',
 
   -- Lua development
@@ -106,24 +107,9 @@ require('mini.git').setup()
 require('mini.diff').setup()
 require('mini.indentscope').setup()
 
--- Auto-build blink.cmp if needed (only if directory exists and lib not built)
-local blink_path = vim.fn.stdpath('data') .. '/site/pack/core/opt/blink.cmp'
-local blink_lib = blink_path .. '/target/release/libblink_cmp_fuzzy.dylib'
-if vim.fn.isdirectory(blink_path) == 1 and vim.fn.filereadable(blink_lib) ~= 1 then
-  vim.notify('Building blink.cmp (one-time)...', vim.log.levels.INFO)
-  vim.fn.jobstart({'cargo', 'build', '--release'}, {
-    cwd = blink_path,
-    on_exit = function(_, code)
-      if code == 0 then
-        vim.notify('blink.cmp build complete!', vim.log.levels.INFO)
-      else
-        vim.notify('blink.cmp build failed!', vim.log.levels.ERROR)
-      end
-    end,
-  })
-end
-
-require('blink.cmp').setup({
+local cmp = require('blink.cmp')
+cmp.build():pwait()
+cmp.setup({
   keymap = { preset = 'default' },
   appearance = {
     nerd_font_variant = 'mono'
